@@ -144,7 +144,6 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
       <span><i class="dot" style="background:linear-gradient(135deg,var(--robot) 50%,var(--person) 50%)"></i>Una persona decide, el robot ejecuta</span>
     </p>
     <ol class="steps" id="steps"></ol>
-    <div class="note" id="procNote" hidden></div>
   </div>
 </section>
 
@@ -242,26 +241,26 @@ const PROC={
   ["both","Textos de Legal y Operaciones: «Enviar a aprobación»","Aprobación en Teams. Si aprueba, el caso queda listo. Si rechaza, vuelve «Devuelto por el área» con el comentario."],
   ["both","«Registrar versión final»","Guarda el enlace y pasa el caso a Listo para entregar (o lo cierra, según el tipo)."],
   ["both","«Entregar y cerrar»","Correo al solicitante con el enlace de la versión final y cierre del caso."]
- ],note:"Un flujo diario, «Revisar vencimientos», vigila en segundo plano los plazos de solicitantes y de áreas."},
+ ]},
  "Incidentes":{steps:[
   ["person","Llega el incidente","Por el requerimiento, directo o desde el monitoreo de redes."],
   ["person","El especialista indaga","Va directo a su subproceso, sin devolverse al solicitante."],
   ["both","Si falta información: «Pedir información a las áreas»","Una solicitud por área, cada una con su fecha y hora límite. El robot envía, recuerda y vence."],
   ["person","Decide con lo que hay","Si un área no respondió, redacta con lo disponible o recuerda."],
   ["both","Sin aprobación","Un incidente no espera. Se difunde y se registra la versión final."]
- ],note:"Decisión del diseño: los incidentes y las piezas no pasan por aprobación."},
+ ]},
  "Pieza gráfica":{steps:[
   ["person","Comunicaciones diseña","Las áreas solo mandan referencias."],
   ["person","Visto bueno","Revisión interna del diseño."],
   ["both","Se marca la versión final","«Registrar versión final» deja el enlace y el caso listo."],
   ["both","Entrega y cierre","Mismo flujo de cierre que el requerimiento."]
- ],note:"Sin aprobación de Legal ni Operaciones."},
+ ]},
  "Programadas y bienvenida":{steps:[
   ["robot","Abre casos con anticipación","El cronograma (Excel) y los cumpleaños abren casos solos. Este flujo aún no está construido."],
   ["robot","Bienvenida por aviso de GTH","«Abrir bienvenida» crea el caso del nuevo ingreso cuando GTH avisa."],
   ["person","Información y redacción","El especialista pide lo que falta y redacta el mensaje."],
   ["person","Difusión","Se publica en la fecha prevista."]
- ],note:"Sin aprobación (validado el 01/12/2026). Si un proceso no aporta la información a tiempo, queda registrado."},
+ ]},
  "Inducción":{steps:[
   ["robot","Se abre el caso de inducción","Con nombre, fecha de ingreso y correo del colaborador."],
   ["robot","Busca un hueco libre","Mira el calendario del especialista y del colaborador el día del ingreso."],
@@ -269,7 +268,7 @@ const PROC={
   ["robot","Recuerda la víspera","A las 3:00 p. m. del día hábil anterior, si no ha respondido, reenvía y avisa."],
   ["both","Si no puede a esa hora","Se propone otra hora el mismo día: cambia la hora, no la fecha."],
   ["both","Al terminar: tarjeta «¿Asistió?» en Teams","Sí: cierra el caso y avisa a GTH. No: reprograma al siguiente día hábil."]
- ],note:"GTH envía la evaluación cuando estén las tres inducciones (SST, Comunicaciones y GTH). El recordatorio de la víspera está decidido y por desplegar."}
+ ]}
 };
 const FLOWS=[
  ["Requerimiento","Crear caso desde Forms","Cada Forms enviado abre un caso con categoría y adjuntos.","ok"],
@@ -321,7 +320,6 @@ function showProc(n){
   [...tabsEl.children].forEach(b=>b.setAttribute("aria-selected",b.dataset.n===n));
   const P=PROC[n], lab={robot:"Robot",person:"Persona",both:"Los dos"};
   document.getElementById("steps").innerHTML=P.steps.map((s,i)=>`<li class="${s[0]}"><div class="n">${i+1}</div><div><b>${s[1]}<span class="pill">${lab[s[0]]}</span></b><span>${s[2]}</span></div></li>`).join("");
-  const nt=document.getElementById("procNote"); nt.textContent=P.note; nt.hidden=!P.note;
 }
 names.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.dataset.n=n;b.setAttribute("role","tab");b.onclick=()=>showProc(n);tabsEl.appendChild(b)});
 showProc(names[0]);
