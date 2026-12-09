@@ -233,21 +233,21 @@ const PAINS=[
 ];
 const PROC={
  "Requerimiento":{steps:[
-  ["person","El proceso solicitante llena el Forms","Categoría, lo que necesita, público, fecha requerida, urgencia y adjuntos."],
-  ["robot","El caso se crea automáticamente","Con número, categoría, fecha y adjuntos. Avisa al especialista en Teams."],
-  ["person","El especialista valida","Que la información sea clara, correcta y completa."],
-  ["both","Si falta algo: un clic en «Pedir información»","El robot envía el correo con el Forms precargado y un plazo. Al responder, avisa. Si vence, cierra el caso sin respuesta."],
-  ["person","Elabora según el tipo","Texto o documento: lo trabaja él. Incidente y pieza gráfica tienen su propio subproceso."],
-  ["both","Textos de Legal y Operaciones: «Enviar a aprobación»","Aprobación en Teams. Si aprueba, el caso queda listo. Si rechaza, vuelve «Devuelto por el área» con el comentario."],
-  ["both","«Registrar versión final»","Guarda el enlace y pasa el caso a Listo para entregar (o lo cierra, según el tipo)."],
-  ["both","«Entregar y cerrar»","Correo al solicitante con el enlace de la versión final y cierre del caso."]
+  ["person","El proceso solicitante diligencia el Forms","Categoría, necesidad, público objetivo, fecha requerida, urgencia y adjuntos."],
+  ["robot","El caso se crea automáticamente","Con número, categoría, fecha y adjuntos. Se notifica al especialista en Teams."],
+  ["person","El especialista valida la solicitud","Verifica que la información sea clara, correcta y completa."],
+  ["both","Si falta información: un clic en «Pedir información»","El flujo envía un correo con el Forms precargado y un plazo definido. Al recibir la respuesta, notifica al especialista. Si el plazo vence sin respuesta, la solicitud permanece pendiente para su seguimiento."],
+  ["person","El especialista elabora el contenido según el tipo","En textos y documentos, el especialista elabora el contenido. Los incidentes y las piezas gráficas siguen su propio subproceso."],
+  ["both","Textos de Legal y Operaciones: «Enviar a aprobación»","La aprobación se gestiona en Teams. Si se aprueba, el caso queda listo. Si se rechaza, regresa al estado «Devuelto por el área» con el comentario correspondiente."],
+  ["both","«Registrar versión final»","Guarda el enlace y pasa el caso al estado «Listo para entregar» (o lo cierra, según el tipo)."],
+  ["both","«Entregar y cerrar»","Se envía un correo al solicitante con el enlace de la versión final y se cierra el caso."]
  ]},
  "Incidentes":{steps:[
-  ["person","Llega el incidente","Por el requerimiento, directo o desde el monitoreo de redes."],
-  ["person","El especialista indaga","Va directo a su subproceso, sin devolverse al solicitante."],
-  ["both","Si falta información: «Pedir información a las áreas»","Una solicitud por área, cada una con su fecha y hora límite. El robot envía, recuerda y vence."],
-  ["person","Decide con lo que hay","Si un área no respondió, redacta con lo disponible o recuerda."],
-  ["both","Sin aprobación","Un incidente no espera. Se difunde y se registra la versión final."]
+  ["person","Llega el incidente","Se recibe a través del requerimiento, de forma directa o desde el monitoreo de redes."],
+  ["person","El especialista investiga el incidente","Se comunica con el proceso solicitante para obtener la información o investigar lo ocurrido, sin omitir ninguna etapa del proceso."],
+  ["both","Si falta información: «Pedir información a las áreas»","Se envía una solicitud por área, cada una con su fecha y hora límite. El flujo envía los recordatorios y controla los vencimientos."],
+  ["person","El especialista decide con la información disponible","Si un área no respondió, el especialista redacta con la información disponible o envía un recordatorio."],
+  ["both","Sin aprobación","Por su urgencia, el incidente no espera aprobación. Se difunde y se registra la versión final."]
  ]},
  "Pieza gráfica":{steps:[
   ["person","Comunicaciones diseña","Las áreas solo mandan referencias."],
