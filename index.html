@@ -160,7 +160,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
   <div class="calc">
     <div class="card" style="overflow-x:auto">
       <table>
-        <thead><tr><th>Tarea</th><th>Veces al mes</th><th>Min a mano</th><th>Min con COMU</th></tr></thead>
+        <thead><tr><th>Tarea</th><th>Veces al mes</th><th>Min manual</th><th>Min con COMU</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -169,7 +169,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
       <div class="big"><span id="rH">0</span> h</div>
       <small>cada mes, unas <b id="rY">0</b> horas al año</small>
       <div class="bars">
-        <small>A mano: <b id="aH"></b> h al mes</small>
+        <small>Manual: <b id="aH"></b> h al mes</small>
         <div class="bar"><i id="barA" style="width:100%"></i></div>
         <small>Con COMU: <b id="cH"></b> h al mes</small>
         <div class="bar after"><i id="barC"></i></div>
@@ -177,24 +177,24 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
       <small id="rP"></small>
     </div>
   </div>
-  <div class="warnbox"><b>Ojo:</b> es una estimación, no una cifra medida. Los minutos «con COMU» incluyen lo que el especialista sigue haciendo (leer, decidir, escribir). Lo que se ahorra es el trabajo de coordinar, perseguir y copiar.</div>
+  <div class="warnbox"><b>Importante:</b> es una estimación, no una cifra medida. Los minutos «con COMU» incluyen lo que el especialista sigue haciendo (leer, decidir, escribir). Lo que se ahorra es el trabajo de coordinar, dar seguimiento y copiar información.</div>
 
   <h3 style="margin:28px 0 12px">Lo que no se mide en horas</h3>
   <div class="benefits">
-    <div class="benefit"><div class="e">🔎</div><h4>Nada se pierde</h4><p>Cada solicitud tiene un caso, un número, un estado y un historial de notas. Se acaba perseguir en qué va cada solicitud.</p></div>
-    <div class="benefit"><div class="e">⏰</div><h4>Los vencimientos se vigilan solos</h4><p>Un flujo revisa a diario qué áreas no respondieron y qué solicitantes no contestaron, y avisa o cierra el caso.</p></div>
-    <div class="benefit"><div class="e">✅</div><h4>Aprobaciones con rastro</h4><p>Legal y Operaciones aprueban desde Teams y la decisión, con nombre y comentario, queda en el caso.</p></div>
+    <div class="benefit"><div class="e">🔎</div><h4>Nada se pierde</h4><p>Cada solicitud tiene un caso, un número, un estado y un historial de notas. Ya no es necesario consultar manualmente en qué estado va cada solicitud.</p></div>
+    <div class="benefit"><div class="e">⏰</div><h4>Los vencimientos se monitorean automáticamente</h4><p>Un flujo revisa a diario qué áreas no respondieron y qué solicitantes no contestaron, y avisa o cierra el caso.</p></div>
+    <div class="benefit"><div class="e">✅</div><h4>Aprobaciones con trazabilidad</h4><p>Legal y Operaciones aprueban desde Teams y la decisión, con nombre y comentario, queda en el caso.</p></div>
     <div class="benefit"><div class="e">🧭</div><h4>Medir sin hacer informes</h4><p>Con todo en una tabla, el tiempo por categoría, las urgencias y los cierres sin respuesta salen del propio historial.</p></div>
     <div class="benefit"><div class="e">🛡️</div><h4>Pruebas sin riesgo</h4><p>El «modo prueba» manda todo correo, invitación y aviso a una dirección de pruebas. Nadie real recibe nada mientras se desarrolla.</p></div>
-    <div class="benefit"><div class="e">📅</div><h4>Inducciones sin ping-pong</h4><p>El flujo busca un hueco libre en los dos calendarios, invita, recuerda y pregunta si asistió.</p></div>
+    <div class="benefit"><div class="e">📅</div><h4>Inducciones sin intercambios innecesarios</h4><p>El flujo busca un hueco libre en los dos calendarios, invita, recuerda y pregunta si asistió.</p></div>
   </div>
 </section>
 
 <section id="estado">
-  <h2>Cómo vamos, sin maquillaje</h2>
+  <h2>Estado actual del proyecto</h2>
   <p class="sub">Todo está en el entorno de desarrollo RPA-DEV con datos ficticios. Nada está en producción: eso requiere la autorización del analista de Soluciones Digitales e IA.</p>
   <div class="two">
-    <div class="card"><h3 style="margin:0">Probado de punta a punta</h3>
+    <div class="card"><h3 style="margin:0">Probado de extremo a extremo</h3>
       <ul class="chk">
         <li>Pedir información al solicitante, con Forms precargado y aviso al responder</li>
         <li>Pedir información a varias áreas con plazo propio, y volver a «En gestión» cuando todas respondieron</li>
@@ -208,7 +208,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
       <ul class="chk todo">
         <li>Probar seguir invitaciones, preguntar asistencia y bienvenida</li>
         <li>Construir «Abrir comunicaciones programadas» (cronograma y cumpleaños)</li>
-        <li>Una pasada de arreglos con los hallazgos de las pruebas, y un solo despliegue</li>
+        <li>Ajustes derivados de los hallazgos de las pruebas, con un único despliegue</li>
         <li>Rol de seguridad, pruebas UAT con el especialista y SDD actualizado</li>
         <li>Carpeta de SharePoint por caso (el sitio está bloqueado por ahora)</li>
         <li>Medir el esfuerzo real de hoy para saber cuánto tiempo se ahorra</li>
@@ -222,19 +222,19 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
 
 <script>
 const PAINS=[
- {i:"📬",t:"Entra por Forms, pero no queda un caso",td:"Cada Forms abre su caso",a:"Las solicitudes se reciben mediante Microsoft Forms. Si alguna llega por correo electrónico, el especialista solicita su registro en el formulario. Sin embargo, actualmente no existe un número de radicado, un estado de seguimiento ni un historial que permita consultar el avance de cada solicitud.",d:"Cada Forms enviado crea un caso solo, con número, categoría, fecha requerida y adjuntos."},
+ {i:"📬",t:"Entra por Forms, pero no queda un caso",td:"Cada Forms abre su caso",a:"Las solicitudes se reciben mediante Microsoft Forms. Si alguna llega por correo electrónico, el especialista solicita su registro en el formulario. Sin embargo, actualmente no existe un número de radicado, un estado de seguimiento ni un historial que permita consultar el avance de cada solicitud.",d:"Cada Forms enviado crea un caso automáticamente, con número, categoría, fecha requerida y adjuntos."},
  {i:"🧑‍💻",t:"Una sola persona hace todo",td:"El especialista redacta y decide",a:"Actualmente, el especialista centraliza la recepción, validación, elaboración, seguimiento, divulgación y cierre de las solicitudes. La atención de requerimientos urgentes afecta la planificación y organización de sus actividades.",d:"El especialista se concentra en redactar y decidir. El robot pide, recuerda y avisa."},
- {i:"❓",t:"Información incompleta",td:"Pedir información en un clic",a:"Se pide por correo, se espera, se vuelve a pedir y se pierde el hilo.",d:"Un clic envía el pedido con un Forms precargado, con plazo. Si vence, el caso se cierra solo."},
- {i:"🏢",t:"Varias áreas, varias respuestas",td:"Cada área con su plazo y su respuesta",a:"Se les escribe una por una y se consolida a mano.",d:"Cada área tiene su plazo y su solicitud. Al responder todas, el caso vuelve a «En gestión»."},
- {i:"📝",t:"Aprobaciones sin rastro",td:"Aprobaciones con rastro",a:"«Ya lo aprobó Legal» sin evidencia de quién ni cuándo.",d:"Aprobación en Teams: quién, cuándo y qué comentó, guardado en el caso."},
- {i:"📅",t:"Inducciones a ojo",td:"Inducciones que se agendan solas",a:"Buscar hora entre dos agendas, recordar, preguntar si fue y reprogramar si no.",d:"El flujo busca el hueco, invita, recuerda la víspera y pregunta «¿asistió?». Si no, reprograma."},
+ {i:"❓",t:"Información incompleta",td:"Pedir información en un clic",a:"Se pide por correo, se espera, se vuelve a pedir y se pierde la trazabilidad.",d:"Un clic envía el pedido con un Forms precargado, con plazo. Si vence, el caso se cierra automáticamente."},
+ {i:"🏢",t:"Varias áreas, varias respuestas",td:"Cada área con su plazo y su respuesta",a:"Se les escribe una por una y se consolida manualmente.",d:"Cada área tiene su plazo y su solicitud. Al responder todas, el caso vuelve a «En gestión»."},
+ {i:"📝",t:"Aprobaciones sin trazabilidad",td:"Aprobaciones con trazabilidad",a:"«Ya lo aprobó Legal» sin evidencia de quién la dio ni cuándo.",d:"Aprobación en Teams: quién, cuándo y qué comentó, guardado en el caso."},
+ {i:"📅",t:"Inducciones agendadas manualmente",td:"Inducciones agendadas automáticamente",a:"Buscar hora entre dos agendas, recordar, preguntar si fue y reprogramar si no.",d:"El flujo busca el hueco, invita, recuerda la víspera y pregunta «¿asistió?». Si no, reprograma."},
  {i:"📉",t:"Nada se mide",td:"Todo queda medido",a:"Sin historial no hay tiempos por categoría ni cierres sin respuesta.",d:"Todo queda en una tabla: de ahí salen los indicadores de Power BI."},
  {i:"🔁",t:"Se olvida el cierre",td:"Cierre con entrega y evidencia",a:"La entrega y la evidencia quedan en el correo de alguien.",d:"Entregar y cerrar envía el enlace de la versión final y deja la nota de cierre."}
 ];
 const PROC={
  "Requerimiento":{steps:[
   ["person","El proceso solicitante llena el Forms","Categoría, lo que necesita, público, fecha requerida, urgencia y adjuntos."],
-  ["robot","Se crea el caso solo","Con número, categoría, fecha y adjuntos. Avisa al especialista en Teams."],
+  ["robot","El caso se crea automáticamente","Con número, categoría, fecha y adjuntos. Avisa al especialista en Teams."],
   ["person","El especialista valida","Que la información sea clara, correcta y completa."],
   ["both","Si falta algo: un clic en «Pedir información»","El robot envía el correo con el Forms precargado y un plazo. Al responder, avisa. Si vence, cierra el caso sin respuesta."],
   ["person","Elabora según el tipo","Texto o documento: lo trabaja él. Incidente y pieza gráfica tienen su propio subproceso."],
