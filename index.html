@@ -186,7 +186,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
     <div class="benefit"><div class="e">✅</div><h4>Aprobaciones con trazabilidad</h4><p>Legal y Operaciones aprueban desde Teams y la decisión, con nombre y comentario, queda en el caso.</p></div>
     <div class="benefit"><div class="e">🧭</div><h4>Medir sin hacer informes</h4><p>Con todo en una tabla, el tiempo por categoría, las urgencias y los cierres sin respuesta salen del propio historial.</p></div>
     <div class="benefit"><div class="e">🛡️</div><h4>Pruebas sin riesgo</h4><p>El «modo prueba» manda todo correo, invitación y aviso a una dirección de pruebas. Nadie real recibe nada mientras se desarrolla.</p></div>
-    <div class="benefit"><div class="e">📅</div><h4>Inducciones sin intercambios innecesarios</h4><p>El flujo busca un hueco libre en los dos calendarios, invita, recuerda y pregunta si asistió.</p></div>
+    <div class="benefit"><div class="e">📅</div><h4>Inducciones sin intercambios innecesarios</h4><p>El flujo busca un espacio libre en el calendario del especialista, invita, recuerda y pregunta si asistió.</p></div>
   </div>
 </section>
 
@@ -263,7 +263,7 @@ const PROC={
  ]},
  "Inducción":{steps:[
   ["robot","El flujo abre el caso de inducción","Lo crea con el nombre del colaborador, su fecha de ingreso y su correo, y lo asigna al especialista."],
-  ["robot","El flujo busca un espacio libre en los calendarios","Revisa los calendarios del especialista y del colaborador el día del ingreso para definir la hora de la inducción."],
+  ["robot","El flujo busca un espacio libre en el calendario del especialista","Revisa solo el calendario del especialista el día del ingreso para definir la hora de la inducción. No consulta el del colaborador, porque al ingresar solo tiene las reuniones que se le asignan."],
   ["robot","El flujo envía la invitación de Teams","Envía al colaborador la invitación a una reunión de Teams en la hora definida."],
   ["robot","El flujo envía un recordatorio de la invitación","A las 3:00 p. m. del día hábil anterior, si el colaborador no ha respondido, reenvía la invitación y avisa al especialista."],
   ["both","Si el colaborador o el especialista no pueden a esa hora","El flujo propone otra hora el mismo día: se cambia la hora, no la fecha."],
@@ -286,7 +286,7 @@ const FLOWS=[
  ["Programadas","Abrir bienvenida","Abre el caso de bienvenida cuando GTH avisa un ingreso.","wip"],
  ["Programadas","Abrir comunicaciones programadas","Abrirá casos desde el cronograma y los cumpleaños.","no"],
  ["Inducción","Abrir caso de inducción","Crea el caso con los datos del nuevo colaborador.","ok"],
- ["Inducción","Programar invitación (sub)","Busca hueco en dos calendarios y crea la invitación de Teams.","ok"],
+ ["Inducción","Programar invitación (sub)","Busca un espacio libre en el calendario del especialista y crea la invitación de Teams.","ok"],
  ["Inducción","Seguir invitaciones","Cada hora mira respuestas: acepta, rechaza o no responde.","wip"],
  ["Inducción","Preguntar asistencia","Tarjeta «¿Asistió?» al terminar la sesión.","wip"]
 ];
