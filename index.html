@@ -233,21 +233,21 @@ const PAINS=[
 ];
 const PROC={
  "Requerimiento":{steps:[
-  ["person","El proceso solicitante diligencia el Forms","Categoría, necesidad, público objetivo, fecha requerida, urgencia y adjuntos."],
-  ["robot","El caso se crea automáticamente","Con número, categoría, fecha y adjuntos. Se notifica al especialista en Teams."],
-  ["person","El especialista valida la solicitud","Verifica que la información sea clara, correcta y completa."],
-  ["both","Si falta información: un clic en «Pedir información»","El flujo envía un correo con el Forms precargado y un plazo definido. Al recibir la respuesta, notifica al especialista. Si el plazo vence sin respuesta, la solicitud permanece pendiente para su seguimiento."],
-  ["person","El especialista elabora el contenido según el tipo","En textos y documentos, el especialista elabora el contenido. Los incidentes y las piezas gráficas siguen su propio subproceso."],
-  ["both","Textos de Legal y Operaciones: «Enviar a aprobación»","La aprobación se gestiona en Teams. Si se aprueba, el caso queda listo. Si se rechaza, regresa al estado «Devuelto por el área» con el comentario correspondiente."],
-  ["both","«Registrar versión final»","Guarda el enlace y pasa el caso al estado «Listo para entregar» (o lo cierra, según el tipo)."],
-  ["both","«Entregar y cerrar»","Se envía un correo al solicitante con el enlace de la versión final y se cierra el caso."]
+  ["person","El proceso solicitante diligencia el Forms de requerimiento","Indica la categoría, lo que necesita, el público objetivo, la fecha en que lo requiere, si incluye difusión y si es urgente (con su justificación), y adjunta los insumos, por ejemplo un texto base o un ejemplo de referencia."],
+  ["robot","El flujo crea el caso y lo asigna al especialista","Crea el caso con la categoría, la fecha requerida y el tiempo de respuesta, guarda los adjuntos en SharePoint y notifica al especialista en Teams. Las urgencias suben de prioridad y quedan marcadas."],
+  ["person","El especialista analiza la solicitud","Toma el caso de la cola, confirma la categoría, la prioridad y la fecha, y valida que la información sea clara, correcta y completa."],
+  ["both","Si falta información: el especialista hace clic en «Pedir información»","El especialista indica qué falta y el flujo envía al solicitante un enlace de Forms precargado, con un plazo para responder; mientras tanto el caso queda en espera. Al recibir la respuesta, el caso vuelve al especialista. Si el plazo vence sin respuesta, la solicitud permanece pendiente para su seguimiento."],
+  ["person","El especialista elabora el contenido según el tipo de requerimiento","En textos y documentos, el especialista revisa, corrige, traduce o redacta siguiendo el documento maestro de comunicaciones. Los incidentes y las piezas gráficas siguen su propio subproceso."],
+  ["both","Textos de Legal y Operaciones: «Enviar a aprobación»","El flujo envía el texto a aprobación en Teams al área solicitante (Legal u Operaciones). Si se aprueba, el caso queda listo. Si se devuelve, el área debe indicar el motivo y el caso regresa al estado «Devuelto por el área» con ese comentario."],
+  ["both","El especialista registra la versión final","Con «Registrar versión final» se guarda en el caso el enlace de la versión final y el caso pasa al estado «Listo para entregar» (o se cierra, según el tipo). Si el requerimiento incluye difusión, el especialista publica el contenido por el canal correspondiente y deja la evidencia en el caso."],
+  ["both","El especialista entrega y cierra el caso","Con «Entregar y cerrar», el flujo sube la evidencia, cierra el caso con la fecha de entrega y envía al solicitante un correo con el enlace de la versión final."]
  ]},
  "Incidentes":{steps:[
-  ["person","Llega el incidente","Se recibe a través del requerimiento, de forma directa o desde el monitoreo de redes."],
-  ["person","El especialista investiga el incidente","Se comunica con el proceso solicitante para obtener la información o investigar lo ocurrido, sin omitir ninguna etapa del proceso."],
-  ["both","Si falta información: «Pedir información a las áreas»","Se envía una solicitud por área, cada una con su fecha y hora límite. El flujo envía los recordatorios y controla los vencimientos."],
+  ["person","Se recibe el incidente","Llega a través del requerimiento, directamente al especialista o desde el monitoreo de redes y reputación digital. Si no existe un caso, el especialista lo abre en la aplicación."],
+  ["person","El especialista indaga y consulta a las áreas involucradas","Se comunica con el proceso solicitante y con las demás áreas involucradas, reúne lo que se sabe del incidente y lo registra en el caso, sin omitir ninguna etapa del proceso."],
+  ["both","Si falta información: «Pedir información a las áreas»","El flujo envía a cada área un Forms enlazado al caso, con lo que se necesita y su fecha y hora límite. Reenvía recordatorios a las áreas que no han respondido y avisa al especialista por Teams cuáles no lo hicieron."],
   ["person","El especialista decide con la información disponible","Ante la falta de respuesta de un área, el especialista determina si procede con la información disponible o envía un recordatorio para obtener los datos pendientes."],
-  ["both","Sin aprobación","Por su urgencia, el incidente no espera aprobación. Se difunde y se registra la versión final."]
+  ["both","El comunicado se redacta y se difunde sin aprobación","Por su urgencia, el incidente no espera aprobación. El especialista redacta el comunicado, lo adapta al canal y lo difunde de inmediato; el flujo guarda la versión publicada y la evidencia en el caso."]
  ]},
  "Pieza gráfica":{steps:[
   ["person","Comunicaciones diseña las piezas","Las áreas no elaboran piezas: solo envían un texto o ejemplo como referencia. El especialista revisa la solicitud, define el contenido gráfico, los colores y el diseño, y guarda cada versión en SharePoint."],
@@ -256,18 +256,18 @@ const PROC={
   ["both","Entrega y cierre del caso","La pieza terminada regresa al proceso de Requerimiento, donde se entrega al solicitante y se cierra el caso."]
  ]},
  "Programadas y bienvenida":{steps:[
-  ["robot","Abre casos con anticipación","El cronograma (Excel) y los cumpleaños abren casos solos. Este flujo aún no está construido."],
-  ["robot","Bienvenida por aviso de GTH","«Abrir bienvenida» crea el caso del nuevo ingreso cuando GTH avisa."],
-  ["person","Información y redacción","El especialista pide lo que falta y redacta el mensaje."],
-  ["person","Difusión","Se publica en la fecha prevista."]
+  ["robot","El flujo abre casos con anticipación","Abre un caso por cada fecha del cronograma (archivo de Excel) y por cada cumpleaños del listado maestro de empleados, con la fecha de publicación y la plantilla del documento maestro. Este flujo aún no está construido."],
+  ["robot","El flujo abre el caso de bienvenida","Cuando GTH avisa de un nuevo ingreso, «Abrir bienvenida» crea el caso de la comunicación de bienvenida y lo asigna al especialista."],
+  ["person","El especialista reúne la información y redacta el comunicado","Registra en el caso lo que se sabe, pide a las áreas lo que falte y redacta el comunicado a partir de la plantilla del documento maestro."],
+  ["person","El especialista difunde el comunicado","Publica o envía el comunicado por el canal corporativo o digital en la fecha prevista y deja la versión publicada y la evidencia en el caso, con lo cual el caso se cierra."]
  ]},
  "Inducción":{steps:[
-  ["robot","Se abre el caso de inducción","Con nombre, fecha de ingreso y correo del colaborador."],
-  ["robot","Busca un hueco libre","Mira el calendario del especialista y del colaborador el día del ingreso."],
-  ["robot","Crea la invitación de Teams","Una reunión de Teams con el colaborador invitado."],
-  ["robot","Recuerda la víspera","A las 3:00 p. m. del día hábil anterior, si no ha respondido, reenvía y avisa."],
-  ["both","Si no puede a esa hora","Se propone otra hora el mismo día: cambia la hora, no la fecha."],
-  ["both","Al terminar: tarjeta «¿Asistió?» en Teams","Sí: cierra el caso y avisa a GTH. No: reprograma al siguiente día hábil."]
+  ["robot","El flujo abre el caso de inducción","Lo crea con el nombre del colaborador, su fecha de ingreso y su correo, y lo asigna al especialista."],
+  ["robot","El flujo busca un espacio libre en los calendarios","Revisa los calendarios del especialista y del colaborador el día del ingreso para definir la hora de la inducción."],
+  ["robot","El flujo envía la invitación de Teams","Envía al colaborador la invitación a una reunión de Teams en la hora definida."],
+  ["robot","El flujo envía un recordatorio de la invitación","A las 3:00 p. m. del día hábil anterior, si el colaborador no ha respondido, reenvía la invitación y avisa al especialista."],
+  ["both","Si el colaborador o el especialista no pueden a esa hora","El flujo propone otra hora el mismo día: se cambia la hora, no la fecha."],
+  ["both","Al terminar, el especialista confirma la asistencia en Teams","Al finalizar la hora programada, el flujo envía al especialista la tarjeta «¿Asistió?». Si asistió, registra la asistencia, cierra el caso y avisa a GTH. Si no asistió, reprograma la inducción para el siguiente día hábil."]
  ]}
 };
 const FLOWS=[
