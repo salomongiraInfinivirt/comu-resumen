@@ -45,7 +45,7 @@ h2{font-weight:900;font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
 .seg button{border:0;background:none;color:var(--muted);font:700 14px/1.2 "Lato",system-ui,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--brand);color:#07203a}
 .seg button:focus-visible,.tabs button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.pain{display:flex;gap:12px;align-items:flex-start}
+.pain{display:flex;gap:12px;align-items:center;text-align:center}
 .pain .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px}
 .before .ic{background:var(--bad-soft)} .after .ic{background:var(--ok-soft)}
 .pain h3{margin:0 0 2px;font-size:16px} .pain p{margin:0;color:var(--muted);font-size:14.5px}
@@ -222,7 +222,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
 
 <script>
 const PAINS=[
- {i:"📬",t:"Entra por Forms, pero no queda un caso",td:"Cada Forms abre su caso",a:"La solicitud llega por Forms, y lo que llega por correo el especialista lo devuelve al Forms. Pero no hay número, estado ni historial que siga la solicitud.",d:"Cada Forms enviado crea un caso solo, con número, categoría, fecha requerida y adjuntos."},
+ {i:"📬",t:"Entra por Forms, pero no queda un caso",td:"Cada Forms abre su caso",a:"Las solicitudes se reciben mediante Microsoft Forms. Si alguna llega por correo electrónico, el especialista solicita su registro en el formulario. Sin embargo, actualmente no existe un número de radicado, un estado de seguimiento ni un historial que permita consultar el avance de cada solicitud.",d:"Cada Forms enviado crea un caso solo, con número, categoría, fecha requerida y adjuntos."},
  {i:"🧑‍💻",t:"Una sola persona hace todo",td:"El especialista redacta y decide",a:"Recibe, valida, redacta, persigue, difunde y cierra, y las urgencias le cambian el día.",d:"El especialista se concentra en redactar y decidir. El robot pide, recuerda y avisa."},
  {i:"❓",t:"Información incompleta",td:"Pedir información en un clic",a:"Se pide por correo, se espera, se vuelve a pedir y se pierde el hilo.",d:"Un clic envía el pedido con un Forms precargado, con plazo. Si vence, el caso se cierra solo."},
  {i:"🏢",t:"Varias áreas, varias respuestas",td:"Cada área con su plazo y su respuesta",a:"Se les escribe una por una y se consolida a mano.",d:"Cada área tiene su plazo y su solicitud. Al responder todas, el caso vuelve a «En gestión»."},
