@@ -182,7 +182,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
   <h3 style="margin:28px 0 12px">Lo que no se mide en horas</h3>
   <div class="benefits">
     <div class="benefit"><div class="e">🔎</div><h4>Nada se pierde</h4><p>Cada solicitud tiene un caso, un número, un estado y un historial de notas. Ya no es necesario consultar manualmente en qué estado va cada solicitud.</p></div>
-    <div class="benefit"><div class="e">⏰</div><h4>Los vencimientos se monitorean automáticamente</h4><p>Un flujo revisa a diario qué áreas no respondieron y qué solicitantes no contestaron, y avisa o cierra el caso.</p></div>
+    <div class="benefit"><div class="e">⏰</div><h4>Los vencimientos se monitorean automáticamente</h4><p>Un flujo revisa a diario qué áreas no respondieron y qué solicitantes no contestaron, y deja esas solicitudes pendientes para su seguimiento.</p></div>
     <div class="benefit"><div class="e">✅</div><h4>Aprobaciones con trazabilidad</h4><p>Legal y Operaciones aprueban desde Teams y la decisión, con nombre y comentario, queda en el caso.</p></div>
     <div class="benefit"><div class="e">🧭</div><h4>Medir sin hacer informes</h4><p>Con todo en una tabla, el tiempo por categoría, las urgencias y los cierres sin respuesta salen del propio historial.</p></div>
     <div class="benefit"><div class="e">🛡️</div><h4>Pruebas sin riesgo</h4><p>El «modo prueba» manda todo correo, invitación y aviso a una dirección de pruebas. Nadie real recibe nada mientras se desarrolla.</p></div>
@@ -200,7 +200,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
         <li>Pedir información a varias áreas con plazo propio, y volver a «En gestión» cuando todas respondieron</li>
         <li>Enviar a aprobación en Teams: aprobar y rechazar con comentario</li>
         <li>Registrar la versión final y Entregar y cerrar con correo al solicitante</li>
-        <li>Revisar vencimientos de áreas y de solicitantes (cierre sin respuesta)</li>
+        <li>Revisar vencimientos de áreas y de solicitantes (hoy cierra el caso sin respuesta; se ajustará para dejarlo pendiente)</li>
         <li>Inducción: abrir el caso y crear la invitación de Teams en el calendario</li>
       </ul>
     </div>
@@ -211,6 +211,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
         <li>Ajustes derivados de los hallazgos de las pruebas, con un único despliegue</li>
         <li>Rol de seguridad, pruebas UAT con el especialista y SDD actualizado</li>
         <li>Carpeta de SharePoint por caso (el sitio está bloqueado por ahora)</li>
+        <li>Ajustar «Revisar vencimientos» para que la solicitud quede pendiente y no se cierre sin respuesta</li>
         <li>Medir el esfuerzo real de hoy para saber cuánto tiempo se ahorra</li>
       </ul>
     </div>
@@ -273,7 +274,7 @@ const FLOWS=[
  ["Requerimiento","Crear caso desde Forms","Cada Forms enviado abre un caso con categoría y adjuntos.","ok"],
  ["Requerimiento","Pedir información faltante","Un clic pide al solicitante lo que falta, con Forms precargado y plazo.","ok"],
  ["Requerimiento","Recibir corrección","Al responder el solicitante, devuelve el caso y avisa.","ok"],
- ["Requerimiento","Revisar vencimientos","Marca solicitudes vencidas y cierra los casos sin respuesta.","ok"],
+ ["Requerimiento","Revisar vencimientos","Marca las solicitudes vencidas. Hoy cierra los casos sin respuesta; se ajustará para dejarlos pendientes.","ok"],
  ["Requerimiento","Enviar a aprobación","Lanza la aprobación en Teams para textos de Legal y Operaciones.","ok"],
  ["Requerimiento","Aprobar texto (sub)","Gestiona la aprobación y guarda quién decidió y qué comentó.","ok"],
  ["Requerimiento","Pedir información a las áreas","Una solicitud por área, con fecha y hora límite digitadas.","ok"],
