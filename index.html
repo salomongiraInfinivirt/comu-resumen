@@ -186,7 +186,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
     <div class="benefit"><div class="e">✅</div><h4>Aprobaciones con trazabilidad</h4><p>Legal y Operaciones aprueban desde Teams y la decisión, con nombre y comentario, queda en el caso.</p></div>
     <div class="benefit"><div class="e">🧭</div><h4>Medir sin hacer informes</h4><p>Con todo en una tabla, el tiempo por categoría, las urgencias y los cierres sin respuesta salen del propio historial.</p></div>
     <div class="benefit"><div class="e">🛡️</div><h4>Pruebas sin riesgo</h4><p>El «modo prueba» manda todo correo, invitación y aviso a una dirección de pruebas. Nadie real recibe nada mientras se desarrolla.</p></div>
-    <div class="benefit"><div class="e">📅</div><h4>Inducciones sin intercambios innecesarios</h4><p>El flujo busca un espacio libre en el calendario del especialista, invita, recuerda y pregunta si asistió.</p></div>
+    <div class="benefit"><div class="e">📅</div><h4>Inducciones sin intercambios innecesarios</h4><p>El flujo busca un espacio libre en el calendario del especialista, invita y pregunta si asistió.</p></div>
   </div>
 </section>
 
@@ -206,7 +206,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
     </div>
     <div class="card"><h3 style="margin:0">Falta</h3>
       <ul class="chk todo">
-        <li>Probar seguir invitaciones, preguntar asistencia y bienvenida</li>
+        <li>Probar preguntar asistencia y bienvenida</li>
         <li>Construir «Abrir comunicaciones programadas» (cronograma y cumpleaños)</li>
         <li>Ajustes derivados de los hallazgos de las pruebas, con un único despliegue</li>
         <li>Rol de seguridad, pruebas UAT con el especialista y SDD actualizado</li>
@@ -227,7 +227,7 @@ const PAINS=[
  {i:"❓",t:"Información incompleta",td:"Solicitud de información automatizada",a:"Actualmente, las solicitudes de información se gestionan por correo electrónico, sin un mecanismo centralizado que facilite su seguimiento. Esto genera la necesidad de reiterar requerimientos y dificulta el control de las respuestas y la trazabilidad del proceso.",d:"Con un solo clic se envía la solicitud mediante un formulario de Microsoft Forms precargado, con un plazo definido. Si el plazo vence sin recibir respuesta, la solicitud permanece pendiente para su seguimiento."},
  {i:"🏢",t:"Varias áreas, varias respuestas",td:"Gestión centralizada de varias áreas",a:"La información se solicita de manera individual a cada responsable y posteriormente se consolida manualmente, lo que incrementa el tiempo requerido para su gestión.",d:"Cada área recibe su solicitud con un plazo propio. Una vez todas responden, el caso retorna automáticamente al estado «En gestión» y la información queda consolidada."},
  {i:"📝",t:"Aprobaciones sin trazabilidad",td:"Aprobaciones con evidencia documentada",a:"Las aprobaciones del área Legal carecen de evidencias documentadas que permitan verificar quién autorizó y cuándo se realizó la aprobación.",d:"Las aprobaciones se gestionan mediante Teams y quedan registradas en el caso, con el nombre del aprobador, la fecha y los comentarios correspondientes."},
- {i:"📅",t:"Inducciones agendadas manualmente",td:"Programación automatizada de inducciones",a:"La programación de reuniones requiere coordinar la disponibilidad de los participantes, enviar recordatorios, confirmar su realización y gestionar las reprogramaciones cuando sea necesario.",d:"El flujo consulta la disponibilidad del responsable de impartir la inducción, programa la sesión, envía las invitaciones y genera un recordatorio el día anterior. Posteriormente, permite confirmar su realización y gestionar la reprogramación cuando sea necesario."},
+ {i:"📅",t:"Inducciones agendadas manualmente",td:"Programación automatizada de inducciones",a:"La programación de reuniones requiere coordinar la disponibilidad de los participantes, enviar recordatorios, confirmar su realización y gestionar las reprogramaciones cuando sea necesario.",d:"El flujo consulta la disponibilidad del responsable de impartir la inducción, programa la sesión y envía las invitaciones. Posteriormente, permite confirmar su realización y gestionar la reprogramación cuando sea necesario."},
  {i:"📉",t:"Falta de indicadores de gestión",td:"Indicadores de gestión disponibles",a:"La ausencia de un historial consolidado dificulta medir los tiempos de atención por categoría, realizar seguimiento a las solicitudes e identificar aquellas que se cierran sin respuesta.",d:"La información se consolida en una única tabla de casos, a partir de la cual se generan los indicadores de gestión en Power BI."},
  {i:"🔁",t:"Gestión descentralizada de evidencias",td:"Cierre formal con evidencia de entrega",a:"La información y los soportes de entrega no se encuentran centralizados, lo que dificulta verificar la finalización de las solicitudes y consultar sus evidencias.",d:"La acción «Entregar y cerrar» envía al solicitante el enlace de la versión final y deja registrada la nota de cierre en el caso."}
 ];
@@ -265,7 +265,6 @@ const PROC={
   ["robot","El flujo abre el caso de inducción","Lo crea con el nombre del colaborador, su fecha de ingreso y su correo, y lo asigna al especialista."],
   ["robot","El flujo busca un espacio libre en el calendario del especialista","Revisa solo el calendario del especialista el día del ingreso para definir la hora de la inducción. No consulta el del colaborador, porque al ingresar solo tiene las reuniones que se le asignan."],
   ["robot","El flujo envía la invitación de Teams","Envía al colaborador la invitación a una reunión de Teams en la hora definida."],
-  ["robot","El flujo envía un recordatorio de la invitación","A las 3:00 p. m. del día hábil anterior, si el colaborador no ha respondido, reenvía la invitación y avisa al especialista."],
   ["both","Si el colaborador o el especialista no pueden a esa hora","El flujo propone otra hora el mismo día: se cambia la hora, no la fecha."],
   ["both","Al terminar, el especialista confirma la asistencia en Teams","Al finalizar la hora programada, el flujo envía al especialista la tarjeta «¿Asistió?». Si asistió, registra la asistencia, cierra el caso y avisa a GTH. Si no asistió, reprograma la inducción para el siguiente día hábil."]
  ]}
@@ -287,7 +286,6 @@ const FLOWS=[
  ["Programadas","Abrir comunicaciones programadas","Abrirá casos desde el cronograma y los cumpleaños.","no"],
  ["Inducción","Abrir caso de inducción","Crea el caso con los datos del nuevo colaborador.","ok"],
  ["Inducción","Programar invitación (sub)","Busca un espacio libre en el calendario del especialista y crea la invitación de Teams.","ok"],
- ["Inducción","Seguir invitaciones","Cada hora mira respuestas: acepta, rechaza o no responde.","wip"],
  ["Inducción","Preguntar asistencia","Tarjeta «¿Asistió?» al terminar la sesión.","wip"]
 ];
 const STL={ok:"Probado",wip:"Por probar",no:"Sin construir"};
