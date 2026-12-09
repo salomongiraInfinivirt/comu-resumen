@@ -115,7 +115,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
   <p class="lead">Actualmente, una sola persona centraliza la recepción de solicitudes, la recopilación de información, la elaboración de contenidos, la gestión de aprobaciones, la divulgación y el cierre de cada requerimiento. Esta dinámica se ve afectada por solicitudes urgentes que alteran la planificación de las actividades. COMU busca optimizar este proceso mediante la gestión estructurada de solicitudes, y la trazabilidad de cada caso, apoyándose en Power Automate para automatizar solicitudes de información, recordatorios, aprobaciones y cierres.</p>
   <div class="stats">
     <div class="stat"><b>5</b><span>Procesos cubiertos: requerimientos, incidentes, piezas gráficas, programadas y bienvenida, inducción</span></div>
-    <div class="stat"><b>17</b><span>Flujos automáticos desplegados en el entorno de desarrollo</span></div>
+    <div class="stat"><b>18</b><span>Flujos automáticos desplegados en el entorno de desarrollo</span></div>
     <div class="stat"><b>1</b><span>App y una sola tabla de casos para todo, sin correos ni archivos sueltos</span></div>
     <div class="stat"><b>5</b><span>Botones en la app: el especialista decide, el flujo ejecuta</span></div>
   </div>
@@ -182,7 +182,7 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
   <h3 style="margin:28px 0 12px">Lo que no se mide en horas</h3>
   <div class="benefits">
     <div class="benefit"><div class="e">🔎</div><h4>Nada se pierde</h4><p>Cada solicitud tiene un caso, un número, un estado y un historial de notas. Ya no es necesario consultar manualmente en qué estado va cada solicitud.</p></div>
-    <div class="benefit"><div class="e">⏰</div><h4>Los vencimientos se monitorean automáticamente</h4><p>Un flujo revisa a diario qué áreas no respondieron y qué solicitantes no contestaron, y deja esas solicitudes pendientes para su seguimiento.</p></div>
+    <div class="benefit"><div class="e">⏰</div><h4>Los vencimientos se monitorean automáticamente</h4><p>Un flujo revisa a diario qué áreas no respondieron y qué solicitantes no contestaron, y avisa al especialista. Ningún caso se cierra solo.</p></div>
     <div class="benefit"><div class="e">✅</div><h4>Aprobaciones con trazabilidad</h4><p>Legal y Operaciones aprueban desde Teams y la decisión, con nombre y comentario, queda en el caso.</p></div>
     <div class="benefit"><div class="e">🧭</div><h4>Medir sin hacer informes</h4><p>Con todo en una tabla, el tiempo por categoría, las urgencias y los cierres sin respuesta salen del propio historial.</p></div>
     <div class="benefit"><div class="e">🛡️</div><h4>Pruebas sin riesgo</h4><p>El «modo prueba» manda todo correo, invitación y aviso a una dirección de pruebas. Nadie real recibe nada mientras se desarrolla.</p></div>
@@ -200,18 +200,17 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,#f265
         <li>Pedir información a varias áreas con plazo propio, y volver a «En gestión» cuando todas respondieron</li>
         <li>Enviar a aprobación en Teams: aprobar y rechazar con comentario</li>
         <li>Registrar la versión final y Entregar y cerrar con correo al solicitante</li>
-        <li>Revisar vencimientos de áreas y de solicitantes (hoy cierra el caso sin respuesta; se ajustará para dejarlo pendiente)</li>
-        <li>Inducción: abrir el caso y crear la invitación de Teams en el calendario</li>
+        <li>Revisar vencimientos de áreas y de solicitantes (los casos no se cierran solos)</li>
+        <li>Inducción: abrir el caso, crear la invitación de Teams, seguir la respuesta del colaborador y preguntar la asistencia</li>
+        <li>Abrir las comunicaciones programadas desde el cronograma de Excel (falta probar el tipo Programada)</li>
       </ul>
     </div>
     <div class="card"><h3 style="margin:0">Falta</h3>
       <ul class="chk todo">
-        <li>Probar preguntar asistencia y bienvenida</li>
-        <li>Construir «Abrir comunicaciones programadas» (cronograma y cumpleaños)</li>
+        <li>Probar la bienvenida</li>
         <li>Ajustes derivados de los hallazgos de las pruebas, con un único despliegue</li>
         <li>Rol de seguridad, pruebas UAT con el especialista y SDD actualizado</li>
         <li>Carpeta de SharePoint por caso (el sitio está bloqueado por ahora)</li>
-        <li>Ajustar «Revisar vencimientos» para que la solicitud quede pendiente y no se cierre sin respuesta</li>
         <li>Medir el esfuerzo real de hoy para saber cuánto tiempo se ahorra</li>
       </ul>
     </div>
@@ -257,7 +256,7 @@ const PROC={
   ["both","Entrega y cierre del caso","La pieza terminada regresa al proceso de Requerimiento, donde se entrega al solicitante y se cierra el caso."]
  ]},
  "Programadas y bienvenida":{steps:[
-  ["robot","El flujo abre casos con anticipación","Abre un caso por cada fecha del cronograma (archivo de Excel) y por cada cumpleaños del listado maestro de empleados, con la fecha de publicación y la plantilla del documento maestro. Este flujo aún no está construido."],
+  ["robot","El flujo abre casos con anticipación","Abre un caso por cada fecha del cronograma (archivo de Excel) y por cada cumpleaños del listado maestro de empleados, con la fecha de publicación y la plantilla del documento maestro."],
   ["robot","El flujo abre el caso de bienvenida","Cuando GTH avisa de un nuevo ingreso, «Abrir bienvenida» crea el caso de la comunicación de bienvenida y lo asigna al especialista."],
   ["person","El especialista reúne la información y redacta el comunicado","Registra en el caso lo que se sabe, pide a las áreas lo que falte y redacta el comunicado a partir de la plantilla del documento maestro."],
   ["person","El especialista difunde el comunicado","Publica o envía el comunicado por el canal corporativo o digital en la fecha prevista y deja la versión publicada y la evidencia en el caso, con lo cual el caso se cierra."]
@@ -274,7 +273,7 @@ const FLOWS=[
  ["Requerimiento","Crear caso desde Forms","Cada Forms enviado abre un caso con categoría y adjuntos.","ok"],
  ["Requerimiento","Pedir información faltante","Un clic pide al solicitante lo que falta, con Forms precargado y plazo.","ok"],
  ["Requerimiento","Recibir corrección","Al responder el solicitante, devuelve el caso y avisa.","ok"],
- ["Requerimiento","Revisar vencimientos","Marca las solicitudes vencidas. Hoy cierra los casos sin respuesta; se ajustará para dejarlos pendientes.","ok"],
+ ["Requerimiento","Revisar vencimientos","Recuerda al solicitante, marca vencidas las solicitudes a las áreas y envía al especialista un resumen diario de pendientes por Teams. No cierra casos.","ok"],
  ["Requerimiento","Enviar a aprobación","Lanza la aprobación en Teams para textos de Legal y Operaciones.","ok"],
  ["Requerimiento","Aprobar texto (sub)","Gestiona la aprobación y guarda quién decidió y qué comentó.","ok"],
  ["Requerimiento","Pedir información a las áreas","Una solicitud por área, con fecha y hora límite digitadas.","ok"],
@@ -282,12 +281,13 @@ const FLOWS=[
  ["Requerimiento","Registrar versión final","Deja la nota con el enlace y cambia el estado según el tipo.","ok"],
  ["Requerimiento","Entregar y cerrar","Correo con la versión final al solicitante y cierre del caso.","ok"],
  ["Requerimiento","Registrar error (sub)","Anota cualquier falla de otro flujo para no perderla.","ok"],
- ["Requerimiento","Sumar días hábiles (sub)","Calcula fechas contando fines de semana. Los festivos aún no.","ok"],
+ ["Requerimiento","Sumar días hábiles (sub)","Calcula fechas saltando fines de semana y festivos.","ok"],
  ["Programadas","Abrir bienvenida","Abre el caso de bienvenida cuando GTH avisa un ingreso.","wip"],
- ["Programadas","Abrir comunicaciones programadas","Abrirá casos desde el cronograma y los cumpleaños.","no"],
+ ["Programadas","Abrir comunicaciones programadas","Abre los casos de la ventana de días hábiles según el cronograma de Excel, sin duplicarlos.","ok"],
  ["Inducción","Abrir caso de inducción","Crea el caso con los datos del nuevo colaborador.","ok"],
  ["Inducción","Programar invitación (sub)","Busca un espacio libre en el calendario del especialista y crea la invitación de Teams.","ok"],
- ["Inducción","Preguntar asistencia","Tarjeta «¿Asistió?» al terminar la sesión.","wip"]
+ ["Inducción","Seguir invitaciones","Cada hora revisa la respuesta del colaborador: si acepta, el caso queda Programada; si rechaza, mueve la invitación el mismo día.","ok"],
+ ["Inducción","Preguntar asistencia","Tarjeta «¿Asistió?» al terminar la sesión.","ok"]
 ];
 const STL={ok:"Probado",wip:"Por probar",no:"Sin construir"};
 const TASKS=[
