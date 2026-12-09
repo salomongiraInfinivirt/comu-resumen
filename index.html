@@ -250,10 +250,10 @@ const PROC={
   ["both","Sin aprobación","Por su urgencia, el incidente no espera aprobación. Se difunde y se registra la versión final."]
  ]},
  "Pieza gráfica":{steps:[
-  ["person","Comunicaciones diseña las piezas","Las áreas solo mandan referencias."],
-  ["person","Visto bueno","Revisión interna del diseño."],
-  ["both","Se marca la versión final","«Registrar versión final» deja el enlace y el caso listo."],
-  ["both","Entrega y cierre","Mismo flujo de cierre que el requerimiento."]
+  ["person","Comunicaciones diseña las piezas","Las áreas no elaboran piezas: solo envían un texto o ejemplo como referencia. El especialista revisa la solicitud, define el contenido gráfico, los colores y el diseño, y guarda cada versión en SharePoint."],
+  ["person","El especialista da el visto bueno","Revisa su propia pieza (redacción, colores, diagramación, alineación y estilo) y la da por terminada en el caso. La pieza no pasa por aprobación de otra área."],
+  ["both","Se marca la versión final de la pieza","El flujo marca la versión final en SharePoint y enlaza la pieza al caso como evidencia. Si el flujo falla, el especialista la marca manualmente."],
+  ["both","Entrega y cierre del caso","La pieza terminada regresa al proceso de Requerimiento, donde se entrega al solicitante y se cierra el caso."]
  ]},
  "Programadas y bienvenida":{steps:[
   ["robot","Abre casos con anticipación","El cronograma (Excel) y los cumpleaños abren casos solos. Este flujo aún no está construido."],
